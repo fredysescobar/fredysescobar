@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fredys' English Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: full-width gradient hero, card grid of posts, then the full posts in a reading column */
+:root{
+  --bg:#F2F5FA; --paper:#FFFFFF; --ink:#14213A; --muted:#58657A; --line:#D9E1EC;
+  --navy:#173A7A; --blue:#2453B3; --teal:#16A39A; --coral:#E0603F; --soft:#E6EEFB; --hero-ink:#FFFFFF;
+  --display:"Outfit","Trebuchet MS",system-ui,sans-serif; --text:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1422; --paper:#152036; --ink:#E7EDF7; --muted:#9FB0C8; --line:#26375A;
+  --navy:#0F2550; --blue:#6E9BFF; --teal:#3FD0C5; --coral:#FF8A6B; --soft:#1B2A47; --hero-ink:#FFFFFF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1422; --paper:#152036; --ink:#E7EDF7; --muted:#9FB0C8; --line:#26375A;
+  --navy:#0F2550; --blue:#6E9BFF; --teal:#3FD0C5; --coral:#FF8A6B; --soft:#1B2A47; --hero-ink:#FFFFFF; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.65}
+a{color:var(--blue)} a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 64px);padding-bottom:64px;background:linear-gradient(120deg,#12306B 0%,#2453B3 55%,#16A39A 100%);color:var(--hero-ink)}
+.hero .eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;opacity:.85;margin:0 0 12px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,8vw,5.6rem);line-height:.95;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);max-width:52ch;margin:20px 0 28px;opacity:.95}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills a{color:var(--hero-ink);text-decoration:none;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 20px;font-weight:700;font-size:.95rem}
+.pills a:hover{background:rgba(255,255,255,.14)}
+.who{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:.95rem;opacity:.95}
+.who b{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-family:var(--display)}
+section{padding-block:48px 8px}
+.sechead{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:28px}
+.kick{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--teal);margin:0 0 6px}
+.sechead h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,2.8rem);margin:0;letter-spacing:-.02em;line-height:1.05}
+.sechead p{margin:0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1px solid var(--line);border-top:14px solid var(--blue);border-radius:16px;padding:22px 24px;text-decoration:none;color:var(--ink);transition:transform .15s ease, box-shadow .15s ease}
+.card.a2{border-top-color:var(--teal)} .card.a3{border-top-color:var(--coral)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,33,58,.12)}
+.ck{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem;color:var(--muted)}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.2;margin:0;text-wrap:balance}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.more{margin-top:auto;font-weight:700;color:var(--blue)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.goals div{background:var(--soft);border-radius:14px;padding:18px 20px}
+.goals h3{font-family:var(--display);margin:0 0 4px;font-size:1.1rem}
+.goals p{margin:0;font-size:.95rem;color:var(--muted)}
+.posts{display:flex;flex-direction:column;gap:26px;max-width:860px}
+article{background:var(--paper);border:1px solid var(--line);border-left:8px solid var(--blue);border-radius:14px;padding:28px clamp(18px,4vw,40px);scroll-margin-top:16px}
+article.a2{border-left-color:var(--teal)} article.a3{border-left-color:var(--coral)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85rem;color:var(--muted)}
+.tag{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--blue)}
+.tag.hot{background:var(--coral);color:#fff}
+article h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;margin:10px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+article p{margin:0 0 14px;max-width:68ch}
+.pull{border-left:4px solid var(--teal);padding:6px 0 6px 16px;margin:18px 0;font-family:var(--display);font-size:1.2rem;font-weight:700;max-width:60ch}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.88rem}
+.words strong{font-family:var(--display);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:100%}
+.words span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.words em{color:var(--muted);font-style:normal}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:6px 0 16px}
+.check div{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:.95rem;line-height:1.45}
+.check b{display:block;font-family:var(--display);color:var(--blue);font-size:1.5rem;line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+.two div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem;line-height:1.5}
+.two h4{margin:0 0 4px;font-family:var(--display);font-size:1.05rem}
+.src{font-size:.82rem;color:var(--muted)}
+.back{font-size:.9rem;font-weight:700;text-decoration:none}
+footer{padding-block:28px 48px;font-size:.88rem;color:var(--muted)}
+@media (max-width:760px){.sechead{grid-template-columns:1fr} .two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="in">
+  <p class="eyebrow">A SENA learner from Barranquilla · English B1</p>
+  <h1>Fredys' English<br>Notebook</h1>
+  <p class="lead">My family, my music, my work and the news, written in English. A place to practise, to make mistakes and to grow in my personal and professional life.</p>
+  <nav class="pills" aria-label="Blog sections"><a href="#latest">All posts</a><a href="#about">About this blog</a><a href="#goals">Learning goals</a></nav>
+  <div class="who"><b>FE</b><span>Fredys Arturo Escobar Escorcia · HR analyst and database student</span></div>
+</div></header>
+
+<main>
+<section id="latest"><div class="in">
+  <div class="sechead"><div><p class="kick">Six posts · one learning journey</p><h2>Latest posts</h2></div><p>Everyday life, work and current events: each post connects my experience with English practice, technology and my role in society.</p></div>
+  <div class="cards"><a class="card a1" href="#family"><div class="ck"><span>01 · Family</span><span>October 30, 2026</span></div><h3>Hello, this is me</h3><p>Hi! My name is Fredys Arturo Escobar Escorcia and I live in Barranquilla, a happy and warm city on the Caribbean coast of Colombia. I live in the 20…</p><span class="more">Read post →</span></a><a class="card a2" href="#hobbies"><div class="ck"><span>02 · Hobbies</span><span>November 6, 2026</span></div><h3>Singing in a choir and playing sports</h3><p>In my free time I sing in a choir. We practise every week and sometimes we sing at events. The choir taught me something important: one voice alone…</p><span class="more">Read post →</span></a><a class="card a1" href="#work"><div class="ck"><span>03 · Work and studies</span><span>November 13, 2026</span></div><h3>My job: people and data</h3><p>I work as a human resources analyst. My job is about people: I help with hiring, contracts, payroll information and wellbeing activities for the…</p><span class="more">Read post →</span></a><a class="card a2" href="#travel"><div class="ck"><span>04 · Travel</span><span>November 20, 2026</span></div><h3>The trip I dream about</h3><p>My brothers live in another country, so we don't see each other very often. We talk on video calls almost every week, but it is not the same as a…</p><span class="more">Read post →</span></a><a class="card a3" href="#media"><div class="ck"><span>05 · Critical thinking and media literacy</span><span>November 27, 2026</span></div><h3>Don't believe everything you see online</h3><p>Every day I receive videos, pictures and "breaking news" on WhatsApp. Some of them are false. Fake news travels fast because it makes us feel angry,…</p><span class="more">Read post →</span></a><a class="card a3" href="#crime"><div class="ck"><span>06 · Crime and punishment</span><span>December 1, 2026</span></div><h3>Crime and punishment: prison or a second chance?</h3><p>Security is the topic that worries me most in my city and in my country. When people talk about crime in Barranquilla, they usually ask for one…</p><span class="more">Read post →</span></a></div>
+</div></section>
+
+<section id="about"><div class="in">
+  <div class="sechead"><div><p class="kick">About this blog</p><h2>Why I write</h2></div><p>I study Database Management Technology at SENA (group 3466364) and work in human resources. Writing here helps me use English for real topics, not only for exercises.</p></div>
+</div></section>
+
+<section id="goals"><div class="in">
+  <div class="sechead"><div><p class="kick">Learning goals</p><h2>What I want to achieve</h2></div><p>Small, clear goals that I review every month.</p></div>
+  <div class="goals">
+    <div><h3>✍️ Write better</h3><p>Write clear emails and reports in English for my job.</p></div>
+    <div><h3>🗣️ Speak with confidence</h3><p>Talk about my work and my ideas without fear of mistakes.</p></div>
+    <div><h3>💾 Read technical texts</h3><p>Understand database documentation and software in English.</p></div>
+    <div><h3>✈️ Travel</h3><p>Use English when I visit my brothers abroad.</p></div>
+  </div>
+</div></section>
+
+<section><div class="in"><div class="posts">
+<article class="a1" id="family">
+        <div class="meta"><span class="tag">Family</span><span>October 30, 2026</span><span>2 min read</span></div>
+        <h2>Hello, this is me</h2>
+        <p>Hi! My name is Fredys Arturo Escobar Escorcia and I live in Barranquilla, a happy and warm city on the Caribbean coast of Colombia. I live in the 20 de Julio neighbourhood with my mom. She is the most important person in my life and my biggest motivation.</p>
+        <p>My brothers live abroad. I miss them a lot, but technology helps us to stay close: we send messages and make video calls. Our family is far away, but we are still united.</p>
+        <p>I created this blog to practise my English and to share my ideas about my life, my work and the world. Welcome, and thank you for reading!</p>
+        <div class="words"><strong>New words</strong><span>neighbourhood <em>= barrio</em></span><span>abroad <em>= en el exterior</em></span><span>to miss someone <em>= extrañar</em></span></div>
+      </article><article class="a2" id="hobbies">
+        <div class="meta"><span class="tag">Hobbies</span><span>November 6, 2026</span><span>2 min read</span></div>
+        <h2>Singing in a choir and playing sports</h2>
+        <p>In my free time I sing in a choir. We practise every week and sometimes we sing at events. The choir taught me something important: one voice alone cannot make a song. You need to listen to the others, respect their time and work as a team.</p>
+        <p>I also love sports. Doing exercise helps me to relax after work and study, and it is a good way to spend time with my friends. On weekends we play together and then we talk and laugh for a long time.</p>
+        <p>For me, music and sports are not only hobbies. They help me manage stress and keep a positive attitude.</p>
+        <div class="words"><strong>New words</strong><span>choir <em>= coro</em></span><span>to practise <em>= ensayar</em></span><span>teamwork <em>= trabajo en equipo</em></span></div>
+      </article><article class="a1" id="work">
+        <div class="meta"><span class="tag">Work and studies</span><span>November 13, 2026</span><span>3 min read</span></div>
+        <h2>My job: people and data</h2>
+        <p>I work as a human resources analyst. My job is about people: I help with hiring, contracts, payroll information and wellbeing activities for the employees. I have a good relationship with my boss and my colleagues, and I like to help them.</p>
+        <p>At the same time, I study Database Management Technology at SENA. At first, I thought that people and databases were very different things. Now I see that they work together. In human resources, we have a lot of information: absences, contracts, training and the results of psychosocial risk surveys. When that information is organized in a good database, the company can take better decisions and take better care of its workers.</p>
+        <p>This year I learned to install Oracle, to create tables and to build data cubes. My next goal is to design a small platform to measure work stress and wellbeing indicators in a company.</p>
+        <div class="words"><strong>New words</strong><span>payroll <em>= nómina</em></span><span>hiring <em>= contratación</em></span><span>wellbeing <em>= bienestar</em></span><span>colleague <em>= compañero de trabajo</em></span></div>
+      </article><article class="a2" id="travel">
+        <div class="meta"><span class="tag">Travel</span><span>November 20, 2026</span><span>3 min read</span></div>
+        <h2>The trip I dream about</h2>
+        <p>My brothers live in another country, so we don't see each other very often. We talk on video calls almost every week, but it is not the same as a real hug. My biggest travel dream is to take my mom on a trip to visit them.</p>
+        <p>I have already started to plan it. First, I am saving a small part of my salary every month. Second, I am improving my English, because it will help me at the airport, in the shops and when I meet new people. Third, I want to check the travel documents we need with enough time.</p>
+        <p>When we arrive, I would like to cook a typical meal from the Caribbean coast for all the family, maybe fried fish with coconut rice and patacones. I think that sharing our food is the best way to bring home with us.</p>
+        <div class="words"><strong>New words</strong><span>to save money <em>= ahorrar</em></span><span>hug <em>= abrazo</em></span><span>travel documents <em>= documentos de viaje</em></span></div>
+      </article><article class="a3" id="media">
+        <div class="meta"><span class="tag hot">Critical thinking and media literacy</span><span>November 27, 2026</span><span>4 min read</span></div>
+        <h2>Don't believe everything you see online</h2>
+        <p>Every day I receive videos, pictures and "breaking news" on WhatsApp. Some of them are false. Fake news travels fast because it makes us feel angry, scared or surprised, so we share it without thinking.</p>
+        <p>This is a real problem in Colombia. According to the Reuters Institute Digital News Report 2025, 59% of Colombians are worried about what is real and what is fake on the internet, and only 32% trust the news. Many people get their news from Facebook, WhatsApp and YouTube, where anyone can publish anything.</p>
+        <p>Critical thinking means asking questions before believing. This is the checklist I use now:</p>
+        <div class="check">
+          <div><b>1</b>Who wrote it? Is it a real media outlet or an unknown account?</div>
+          <div><b>2</b>When was it published? Old news is often shared as new.</div>
+          <div><b>3</b>Do other reliable sources say the same?</div>
+          <div><b>4</b>How does it make me feel? Strong emotions are a warning sign.</div>
+        </div>
+        <p>As a future database technologist, I see a connection with my studies. A database with wrong or duplicated data gives bad results, and a society with false information makes bad decisions. In both cases, we need to check the source before we use the information.</p>
+        <div class="words"><strong>New words</strong><span>fake news <em>= noticias falsas</em></span><span>reliable <em>= confiable</em></span><span>to share <em>= compartir</em></span><span>outlet <em>= medio</em></span><span>warning sign <em>= señal de alerta</em></span></div>
+        <p class="src">Source: Reuters Institute for the Study of Journalism (2025), Digital News Report 2025: Colombia.</p>
+      </article><article class="a3" id="crime">
+        <div class="meta"><span class="tag hot">Crime and punishment</span><span>December 1, 2026</span><span>4 min read</span></div>
+        <h2>Crime and punishment: prison or a second chance?</h2>
+        <p>Security is the topic that worries me most in my city and in my country. When people talk about crime in Barranquilla, they usually ask for one thing: longer prison sentences. I understand that feeling, but I think the question is more complex.</p>
+        <p>Colombia has an interesting example. In September 2025, the Special Jurisdiction for Peace (JEP) sentenced seven former FARC leaders for kidnapping. They did not go to prison. They received a "restorative sanction" of eight years: they must look for missing people, help to remove landmines and repair the environment. Some people said it was historic, because a former armed group accepted its crimes in front of a court. Others, including some victims, said it was not real justice because there was no prison.</p>
+        <div class="two">
+          <div><h4>Punishment</h4>The criminal pays for what he did. It protects society and shows that crime has consequences.</div>
+          <div><h4>Restoration</h4>The criminal tells the truth and repairs the damage. It focuses on the victims and helps to prevent new crimes.</div>
+        </div>
+        <p>In my opinion, we need both. Serious crimes must be punished, and victims must always be at the centre. But prison alone does not stop crime. If young people in our neighbourhoods have education, sports, music and jobs, fewer of them will join criminal groups. As an HR analyst, I believe that a job can be a second chance for many people.</p>
+        <p class="pull">Punishment answers yesterday's crime. Opportunities prevent tomorrow's.</p>
+        <div class="words"><strong>New words</strong><span>sentence <em>= condena</em></span><span>kidnapping <em>= secuestro</em></span><span>landmine <em>= mina antipersonal</em></span><span>to repair <em>= reparar</em></span><span>victim <em>= víctima</em></span></div>
+        <p class="src">Source: El Heraldo (September 16, 2025), "Sentencia de la JEP contra exFarc desata opiniones políticas divididas".</p>
+      </article>
+</div></div></section>
+</main>
+<footer><div class="in">Fredys Arturo Escobar Escorcia · SENA · Evidence GA5-240202501-AA1-EV03 (Blog) · Barranquilla, December 2026 · <a class="back" href="#latest">Back to all posts ↑</a></div></footer>
+</body>
+</html>
